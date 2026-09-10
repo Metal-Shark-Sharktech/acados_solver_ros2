@@ -7,6 +7,9 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+# Provides ament_auto_depend_on_packages(), which replaces
+# ament_target_dependencies(), removed in the ament_cmake ROS 2 Lyrical ships
+find_package(ament_cmake_auto REQUIRED)
 find_package(ament_cmake_python REQUIRED)
 find_package(ament_cmake_ros REQUIRED)
 
@@ -76,7 +79,7 @@ if(SOLVER_PLUGINS_SOURCES)
   target_compile_features(${PROJECT_NAME} PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
   target_include_directories(${PROJECT_NAME} PRIVATE ${PLUGIN_DIR_LIST})
   target_link_libraries(${PROJECT_NAME} PUBLIC ${SOLVER_PLUGINS_PRE_GENERATED_LIBS})
-  ament_target_dependencies(${PROJECT_NAME} PUBLIC acados_solver_base pluginlib)
+  ament_auto_depend_on_packages(${PROJECT_NAME} SCOPE PUBLIC PACKAGES acados_solver_base pluginlib)
 
   install(
     DIRECTORY include/
@@ -98,7 +101,7 @@ endif()
 # Install test code
 add_executable(test_mock_plugin src/test_mock_plugin.cpp)
 target_compile_features(test_mock_plugin PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
-ament_target_dependencies(test_mock_plugin PUBLIC pluginlib acados_solver_base)
+ament_auto_depend_on_packages(test_mock_plugin SCOPE PUBLIC PACKAGES pluginlib acados_solver_base)
 
 
 #-----------------------------------------------------

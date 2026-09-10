@@ -7,6 +7,9 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+# Provides ament_auto_depend_on_packages(), which replaces
+# ament_target_dependencies(), removed in the ament_cmake ROS 2 Lyrical ships
+find_package(ament_cmake_auto REQUIRED)
 find_package(ament_cmake_python REQUIRED)
 find_package(ament_cmake_ros REQUIRED)
 
@@ -81,7 +84,7 @@ if(SOLVER_PLUGINS_SOURCES)
   target_include_directories(${PROJECT_NAME} PRIVATE ${PLUGIN_DIR_LIST})
   target_link_libraries(${PROJECT_NAME} PUBLIC ${SOLVER_PLUGINS_PRE_GENERATED_LIBS})
 
-  ament_target_dependencies(${PROJECT_NAME} PUBLIC acados_solver_base pluginlib)
+  ament_auto_depend_on_packages(${PROJECT_NAME} SCOPE PUBLIC PACKAGES acados_solver_base pluginlib)
 
 
   target_compile_definitions(${PROJECT_NAME} PRIVATE "ACADOS_SOLVER_PLUGINS_BUILDING_LIBRARY")
