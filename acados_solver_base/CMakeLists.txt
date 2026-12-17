@@ -7,8 +7,6 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
-# Provides ament_auto_depend_on_packages(), which replaces
-# ament_target_dependencies(), removed in the ament_cmake ROS 2 Lyrical ships
 find_package(ament_cmake_auto REQUIRED)
 find_package(ament_cmake_ros REQUIRED)
 
