@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10)
 project(acados_solver_base)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -7,6 +7,7 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_auto REQUIRED)
 find_package(ament_cmake_ros REQUIRED)
 
 find_package(eigen3_cmake_module REQUIRED)
@@ -28,11 +29,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   $<INSTALL_INTERFACE:include>
 )
 
-ament_target_dependencies(
-  ${PROJECT_NAME}
-    acados_vendor_ros2
-    Eigen3
-)
+ament_auto_depend_on_packages(${PROJECT_NAME} PACKAGES acados_vendor_ros2 Eigen3)
 target_compile_definitions(${PROJECT_NAME} PRIVATE "ACADOS_SOLVERS_BUILDING_LIBRARY")
 
 install(
